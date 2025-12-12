@@ -38,3 +38,18 @@ function botJoue() {
         tirerGage("bot");
     }
 }
+// 4. Gages aléatoires
+function tirerGage(pourQui) {
+    const gageZone = document.getElementById("gage");
+    const gage = gages[Math.floor(Math.random() * gages.length)];
+ 
+    if (pourQui === "joueur") {
+        gageZone.textContent = " Gage pour le joueur : " + gage;
+    } else {
+        gageZone.textContent = " Gage pour le bot : " + gage;
+    }
+}
+ 
+// 5. Lien entre le bouton et la fonction joueurDevine()
+document.getElementById("btnValider")
+    .addEventListener("click", joueurDevine);
